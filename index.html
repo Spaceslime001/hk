@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>112% Checklist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Outfit:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#121a26;--line:#243044;--bone:#eef0ee;--dim:#8d9ab0;--soul:#8fdcf2;--geo:#e8c36a;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:7rem;scrollbar-color:#2c4a5c var(--bg);scrollbar-width:thin}
+body{margin:0;background:radial-gradient(circle at 50% 0,#17283a,var(--bg) 55%) fixed;color:var(--bone);font:300 16px/1.45 Outfit,system-ui,sans-serif}
+.wrap{max-width:56rem;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--serif);margin:0}
+h1{padding-block:2rem 1rem;text-align:center;font-size:clamp(2rem,6vw,3rem)}
+h2{font-size:1.35rem}
+.bar{position:sticky;top:0;z-index:1;padding-block:.6rem;padding-top:max(.6rem,env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{display:flex;align-items:baseline;gap:.75rem}
+#pct{font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums}
+#pct small{font-size:1rem;margin-left:.3rem}
+#progress-track{height:.35rem;margin-top:.5rem;border-radius:1rem;overflow:hidden;background:var(--line)}
+#progress-fill{position:relative;overflow:hidden;height:100%;width:0;background:var(--soul);border-radius:inherit;transition:width .45s ease,background-color .4s ease}
+#progress-fill::after{content:"";position:absolute;inset-block:0;left:-45%;width:32%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:bar-sheen 2.6s ease-in-out infinite;pointer-events:none}
+#progress-track.full #progress-fill{background:var(--geo)}
+@keyframes bar-sheen{to{transform:translateX(450%)}}
+small{color:var(--dim);font-size:.85rem;font-weight:300}
+.tools,.head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.tools{padding-block:1rem .6rem}
+input,button{font:inherit;color:inherit}
+input[type=search]{flex:1 1 14rem;min-width:0;padding:.55rem 1rem}
+input[type=search],button{background:var(--panel);border:1px solid var(--line);border-radius:2rem}
+button{min-height:2.75rem;cursor:pointer;padding:.5rem 1rem;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--soul)}
+button[aria-pressed=true]{background:var(--soul);border-color:var(--soul);color:var(--bg)}
+:focus-visible{outline:2px solid var(--soul);outline-offset:2px}
+.toggle{display:flex;align-items:center;gap:.5rem;cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+nav{max-height:9rem;overflow-y:auto;padding:.15rem .15rem .35rem;overscroll-behavior:contain}
+nav button{font-size:.88rem;min-height:2.5rem;padding:.3rem .8rem;white-space:nowrap}
+main{display:grid;gap:.9rem;padding-bottom:3rem}
+section{padding:1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}
+section.done{border-color:var(--geo)}
+.head span{color:var(--soul);font-variant-numeric:tabular-nums}
+.done .head span{color:var(--geo)}
+.head h2{margin-right:auto}
+.head button{font-size:.82rem;padding:.25rem .75rem}
+ul{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+li label{display:flex;align-items:center;gap:.65rem;min-height:2.9rem;height:100%;padding:.55rem .75rem;border-radius:.6rem;background:rgba(255,255,255,.04);cursor:pointer;transition:background .15s}
+li label:hover{background:rgba(255,255,255,.08)}
+li input{appearance:none;flex:none;width:1.1rem;height:1.1rem;margin:0;border:1.5px solid var(--dim);border-radius:50%;cursor:pointer;transition:background .15s,border-color .15s}
+li input:checked{border-color:var(--soul);background:var(--soul);box-shadow:inset 0 0 0 3px var(--panel)}
+li span{flex:1;font-weight:400}
+li span small{display:block}
+li :checked+span{color:var(--dim);text-decoration:line-through}
+#note{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom,0px));translate:-50% 0;padding:.5rem 1rem;border-radius:2rem;background:var(--panel);border:1px solid var(--line);color:var(--dim);font-size:.9rem}
+dialog{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:.9rem;padding:1.25rem;max-width:calc(100vw - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog form{display:flex;justify-content:flex-end;gap:.5rem}
+@media (max-width:36rem){
+ .wrap{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+ h1{padding-block:1.3rem .8rem}
+ .bar{padding-bottom:.65rem}
+ #pct{font-size:1.75rem}
+ .tools{gap:.5rem}
+ input[type=search]{flex-basis:100%;min-height:2.75rem}
+ .tools>#reset{margin-left:auto}
+ nav{max-height:7.5rem;gap:.3rem}
+ nav button{font-size:.82rem;padding-inline:.7rem}
+ section{padding:.85rem}
+ ul{grid-template-columns:1fr}
+}
+@media (min-width:36.01rem) and (max-width:55rem){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<div><span id="pct" aria-live="polite" aria-atomic="true"></span><small id="left"></small></div>
+<div id="progress-track" role="progressbar" aria-label="Game completion" aria-valuemin="0" aria-valuemax="112" aria-valuenow="0" aria-valuetext="0% complete"><div id="progress-fill"></div></div>
+</div></div>
+<h1>112% Checklist</h1>
+<div class="wrap">
+<div class="tools">
+<input type="search" id="search" placeholder="Search by name or note" aria-label="Search by name or note" aria-controls="list">
+<button id="clear-search" type="button" aria-label="Clear search" hidden>Clear search</button>
+<label class="toggle"><input type="checkbox" id="hide"> Hide completed</label>
+<button id="reset">Reset progress</button>
+</div>
+<nav id="pills" aria-label="Filter by category"></nav>
+<main id="list"></main>
+<p id="empty" role="status" hidden>Nothing to show. Check your search, filter or Hide completed.</p>
+</div>
+<p id="note" role="status" hidden>Progress can’t be saved in this browser.</p>
+<dialog id="confirm">
+<p>Reset all progress? You can’t undo this.</p>
+<form method="dialog"><button autofocus>Cancel</button><button value="reset">Reset</button></form>
+</dialog>
+<script>
+// [category, percent per item, items]. An item is "Name" or "Name=Note".
+const DATA = [
+["Bosses", 1, ["Broken Vessel","Brooding Mawlek","The Collector","Dung Defender","False Knight","Gruz Mother","Hornet Protector","Hornet Sentinel","Mantis Lords","Nosk","Soul Master","Traitor Lord","Uumuu","Watcher Knight"]],
+["Warrior Dreams", 1, ["Elder Hu","Galien","Gorb","Markoth","Marmu","No Eyes","Xero"]],
+["Colosseum of Fools", 1, ["Trial of the Warrior","Trial of the Conqueror","Trial of the Fool"]],
+["Charms", 1, ["Wayward Compass","Gathering Swarm","Stalwart Shell","Soul Catcher","Shaman Stone","Soul Eater","Dashmaster","Thorns of Agony","Fury of the Fallen","Fragile Heart / Unbreakable Heart","Fragile Greed / Unbreakable Greed","Fragile Strength / Unbreakable Strength","Spell Twister","Steady Body","Heavy Blow","Quick Slash","Longnail","Mark of Pride","Baldur Shell","Flukenest","Defender’s Crest","Glowing Womb","Quick Focus","Deep Focus","Lifeblood Heart","Lifeblood Core","Joni’s Blessing","Grubsong","Grubberfly’s Elegy","Hiveblood","Spore Shroom","Sharp Shadow","Shape of Unn","Nailmaster’s Glory","Dream Wielder","Kingsoul / Void Heart"]],
+["Equipment", 2, ["Crystal Heart","Isma’s Tear","King’s Brand","Mantis Claw","Monarch Wings","Mothwing Cloak","Shade Cloak"]],
+["Spells", 1, ["Desolate Dive","Descending Dark","Howling Wraiths","Abyss Shriek","Vengeful Spirit","Shade Soul"]],
+["Nail Arts", 1, ["Cyclone Slash=Learn Nailmaster Mato’s Nail Art","Dash Slash=Learn Nailmaster Oro’s Nail Art for 800 Geo","Great Slash=Learn Nailmaster Sheo’s Nail Art"]],
+["Mask Shards", 1, [1,2,3,4].map(n => `Mask Upgrade ${n}=Collect 4 Mask Shards`)],
+["Vessel Fragments", 1, [1,2,3].map(n => `Vessel Upgrade ${n}=Collect 3 Vessel Fragments`)],
+["Nail Upgrades", 1, ["Sharpened Nail=Upgrade from Old Nail (250 Geo)","Channelled Nail=Upgrade from Sharpened Nail (800 Geo + 1 Pale Ore)","Coiled Nail=Upgrade from Channelled Nail (2000 Geo + 2 Pale Ore)","Pure Nail=Upgrade from Coiled Nail (4000 Geo + 3 Pale Ore)"]],
+["Dream Nail and Essence", 1, ["Dream Nail acquired","Awakening the Dream Nail=1800 Essence","Hear the Seer’s final words=2400 Essence"]],
+["Dreamers", 1, ["Herrah the Beast","Lurien the Watcher","Monomon the Teacher"]],
+["The Grimm Troupe Content", 1, ["Dreamshield","Grimmchild / Carefree Melody","Sprintmaster","Weaversong","Troupe Master Grimm","Nightmare King Grimm / Banishment"]],
+["Lifeblood Content", 1, ["Hive Knight"]],
+["Godmaster Content", 1, ["Godtuner","Pantheon of the Master","Pantheon of the Artist","Pantheon of the Sage","Pantheon of the Knight"]]
+];
+
+const $ = id => document.getElementById(id);
+const slug = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-");
+const STORE = "hallownest-112:v2", LEGACY = "hallownest-112:v1", MAX = 112;
+let done = new Set(), selected = new Set(), timer = 0, storageOk = false, lastStorageValue = null;
+try { const probe = "hallownest-112:probe"; localStorage.setItem(probe, "1"); localStorage.removeItem(probe); storageOk = true; } catch {}
+
+function reportStorageError() { $("note").hidden = false; }
+function readSaved() {
+  if (!storageOk) return { data: {}, key: null, raw: null };
+  for (const key of [STORE, LEGACY]) {
+    let raw;
+    try { raw = localStorage.getItem(key); } catch { storageOk = false; reportStorageError(); return { data: {}, key: null, raw: null }; }
+    if (raw == null) continue;
+    try {
+      const data = JSON.parse(raw);
+      const knownShape = data && typeof data === "object" && !Array.isArray(data) &&
+        ["done", "hide", "q", "active", "selected"].some(field => Object.hasOwn(data, field));
+      const supportedVersion = data.v == null || data.v === 1 || data.v === 2;
+      if (knownShape && supportedVersion) return { data, key, raw };
+      try { localStorage.setItem(`${key}:corrupt`, raw); } catch {}
+    } catch { try { localStorage.setItem(`${key}:corrupt`, raw); } catch {} }
+  }
+  return { data: {}, key: null, raw: null };
+}
+function selectedFrom(data) {
+  const ids = new Set(cats.map(c => c.id));
+  if (Array.isArray(data.selected)) return new Set(data.selected.filter(id => ids.has(id)));
+  if (Array.isArray(data.active)) return new Set(data.active.filter(id => ids.has(id)));
+  return typeof data.active === "string" && ids.has(data.active) ? new Set([data.active]) : new Set();
+}
+function apply(data) {
+  done = new Set(Array.isArray(data.done) ? data.done.filter(key => valid.has(key)) : []);
+  selected = selectedFrom(data);
+  $("hide").checked = data.hide === true;
+  $("search").value = typeof data.q === "string" ? data.q.slice(0, 100) : "";
+}
+function save() {
+  clearTimeout(timer); timer = 0;
+  if (!storageOk) return;
+  const data = { v: 2, done: [...done], hide: $("hide").checked, q: $("search").value.slice(0, 100), active: selected.size ? [...selected][0] : "all", selected: [...selected], savedAt: Date.now() };
+  const raw = JSON.stringify(data);
+  try { localStorage.setItem(STORE, raw); lastStorageValue = raw; }
+  catch { storageOk = false; reportStorageError(); }
+}
+function saveSoon() { clearTimeout(timer); timer = setTimeout(save, 120); }
+addEventListener("pagehide", save);
+document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
+addEventListener("storage", event => {
+  if (event.key === null || (event.key === STORE && event.newValue === null)) { lastStorageValue = null; apply({}); render(); return; }
+  if (event.key !== STORE || !event.newValue || event.newValue === lastStorageValue) return;
+  try {
+    const data = JSON.parse(event.newValue);
+    if (!data || typeof data !== "object" || Array.isArray(data)) return;
+    lastStorageValue = event.newValue; apply(data); render();
+  } catch { /* Ignore malformed updates from another tab. */ }
+});
+if (!storageOk) reportStorageError();
+
+const valid = new Set();
+function pill(id, text) {
+  const button = document.createElement("button");
+  button.type = "button"; button.textContent = text; button.dataset.id = id;
+  button.onclick = () => {
+    if (id === "all") selected.clear();
+    else { if (selected.has(id)) selected.delete(id); else selected.add(id); }
+    render(); saveSoon();
+  };
+  $("pills").append(button);
+}
+pill("all", "All");
+const cats = DATA.map(([title, worth, entries]) => {
+  const id = slug(title); pill(id, title);
+  const section = document.createElement("section");
+  const head = document.createElement("div"); head.className = "head";
+  const heading = document.createElement("h2"); heading.textContent = title;
+  const count = document.createElement("span"); count.setAttribute("aria-label", `${title} completed`);
+  const bulk = document.createElement("button"); bulk.type = "button";
+  const list = document.createElement("ul");
+  head.append(heading, count, bulk); section.append(head, list);
+  const items = entries.map(entry => {
+    const [name, note] = entry.split("=");
+    const key = `${id}--${slug(name)}`; valid.add(key);
+    const li = document.createElement("li"), label = document.createElement("label");
+    const box = document.createElement("input"); box.type = "checkbox"; box.id = key;
+    const text = document.createElement("span"); text.append(document.createTextNode(name));
+    if (note) { const detail = document.createElement("small"); detail.textContent = note; text.append(detail); }
+    const value = document.createElement("small"); value.textContent = `${worth}%`;
+    label.append(box, text, value); li.append(label); list.append(li);
+    box.onchange = () => set([key], box.checked);
+    return { key, worth, li, box, text: slug(`${name} ${note || ""}`) };
+  });
+  bulk.onclick = () => set(items.map(item => item.key), !items.every(item => done.has(item.key)));
+  $("list").append(section);
+  return { id, title, section, count, button: bulk, items };
+});
+
+function set(keys, on) { keys.forEach(key => on ? done.add(key) : done.delete(key)); render(); saveSoon(); }
+function render() {
+  const query = slug($("search").value.trim()), hide = $("hide").checked;
+  let total = 0, shown = 0, completedItems = 0;
+  for (const category of cats) {
+    let count = 0, visible = 0;
+    for (const item of category.items) {
+      const checked = done.has(item.key); item.box.checked = checked;
+      if (checked) { count++; completedItems++; total += item.worth; }
+      const matchesCategory = selected.size === 0 || selected.has(category.id);
+      item.li.hidden = !(matchesCategory && item.text.includes(query) && !(hide && checked));
+      if (!item.li.hidden) visible++;
+    }
+    const full = count === category.items.length;
+    category.count.textContent = `${count} / ${category.items.length}`;
+    category.section.classList.toggle("done", full); category.section.hidden = visible === 0;
+    category.button.textContent = full ? "Clear all" : "Select all";
+    category.button.setAttribute("aria-label", `${category.button.textContent} in ${category.title}`);
+    shown += visible;
+  }
+  for (const button of $("pills").children) {
+    const id = button.dataset.id, pressed = id === "all" ? selected.size === 0 : selected.has(id);
+    button.setAttribute("aria-pressed", String(pressed));
+  }
+  $("pct").textContent = `${total}%`;
+  const suffix = document.createElement("small"); suffix.textContent = `/ ${MAX}%`; $("pct").append(suffix);
+  $("progress-fill").style.width = `${Math.min(MAX, total) / MAX * 100}%`;
+  $("progress-track").classList.toggle("full", total === MAX);
+  $("progress-track").setAttribute("aria-valuenow", String(total));
+  $("progress-track").setAttribute("aria-valuetext", `${total}% complete`);
+  $("left").textContent = `${completedItems} of ${valid.size} items`;
+  $("empty").hidden = shown > 0;
+  $("clear-search").hidden = !$("search").value;
+}
+
+$("search").oninput = () => { render(); saveSoon(); };
+$("clear-search").onclick = () => { $("search").value = ""; render(); saveSoon(); $("search").focus(); };
+$("hide").onchange = () => { render(); saveSoon(); };
+$("reset").onclick = () => { $("confirm").returnValue = ""; $("confirm").showModal(); };
+$("confirm").onclose = () => { if ($("confirm").returnValue === "reset") { done.clear(); render(); save(); } };
+
+const saved = readSaved(); lastStorageValue = saved.raw; apply(saved.data); render();
+if (saved.key === LEGACY) save();
+</script>
+</body>
+</html>
